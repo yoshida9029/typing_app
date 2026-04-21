@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TYPE//KANA — Japanese Typing Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+
+<div class="flash" id="flash"></div>
+
+<div class="container">
+  <header class="header">
+    <div class="logo">TYPE<span>//</span>KANA</div>
+    <div class="tagline">日本語タイピング練習</div>
+  </header>
+
+  <!-- Mode bar -->
+  <div class="mode-bar">
+    <span class="mode-label">MODE</span>
+    <button class="mode-btn active" data-mode="time" onclick="setMode('time')">TIME</button>
+    <button class="mode-btn" data-mode="words" onclick="setMode('words')">WORDS</button>
+    <div class="sep"></div>
+    <span class="mode-label">TIME</span>
+    <button class="mode-btn active" data-time="30" onclick="setTime(30)">30s</button>
+    <button class="mode-btn" data-time="60" onclick="setTime(60)">60s</button>
+    <button class="mode-btn" data-time="120" onclick="setTime(120)">120s</button>
+    <div class="sep"></div>
+    <span class="mode-label">WORDS</span>
+    <button class="mode-btn active" data-words="10" onclick="setWords(10)">10</button>
+    <button class="mode-btn" data-words="25" onclick="setWords(25)">25</button>
+    <button class="mode-btn" data-words="50" onclick="setWords(50)">50</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-card" id="stat-timer">
+      <div class="stat-label">TIME</div>
+      <div class="stat-value" id="display-time">30</div>
+      <div class="stat-unit">seconds</div>
+    </div>
+    <div class="stat-card" id="stat-wpm">
+      <div class="stat-label">WPM</div>
+      <div class="stat-value" id="display-wpm">0</div>
+      <div class="stat-unit">words / min</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">SCORE</div>
+      <div class="stat-value" id="display-score">0</div>
+      <div class="stat-unit">points</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">MISS</div>
+      <div class="stat-value" id="display-miss">0</div>
+      <div class="stat-unit">mistype</div>
+    </div>
+  </div>
+
+  <!-- Progress bar (words mode) -->
+  <div class="progress-wrap" id="progress-wrap" style="display:none">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <!-- Word display -->
+  <div class="word-panel">
+    <div class="word-japanese" id="word-japanese">スタートボタンを押してください</div>
+    <div class="word-romaji" id="word-romaji"></div>
+    <div class="next-words" id="next-words"></div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-wrap">
+    <div class="input-label">
+      <span>INPUT // ローマ字で入力</span>
+      <span id="input-hint" style="color:var(--accent);font-size:0.55rem;letter-spacing:1px"></span>
+    </div>
+    <input type="text" id="typing-input" placeholder="ここにタイプしてください..." disabled autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn btn-primary" id="start-btn" onclick="startGame()">START</button>
+    <button class="btn btn-secondary" onclick="resetGame()">RESET</button>
+  </div>
+</div>
+
+<!-- Result overlay -->
+<div class="result-overlay" id="result-overlay">
+  <div class="result-card">
+    <div class="result-title">RESULT</div>
+    <div class="result-subtitle" id="result-mode-label">TIME MODE — 30 SECONDS</div>
+    <div class="rank-badge" id="rank-badge">RANK S</div>
+    <div class="result-grid">
+      <div class="result-item">
+        <div class="result-item-label">WPM</div>
+        <div class="result-item-value highlight" id="result-wpm">0</div>
+        <div class="result-item-unit">words / min</div>
+      </div>
+      <div class="result-item">
+        <div class="result-item-label">SCORE</div>
+        <div class="result-item-value highlight" id="result-score">0</div>
+        <div class="result-item-unit">points</div>
+      </div>
+      <div class="result-item">
+        <div class="result-item-label">WORDS</div>
+        <div class="result-item-value" id="result-words">0</div>
+        <div class="result-item-unit">completed</div>
+      </div>
+      <div class="result-item">
+        <div class="result-item-label">MISS</div>
+        <div class="result-item-value" id="result-miss">0</div>
+        <div class="result-item-unit">mistype</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center">
+      <button class="btn btn-primary" onclick="closeResult(); startGame()">RETRY</button>
+      <button class="btn btn-secondary" onclick="closeResult()">MENU</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
